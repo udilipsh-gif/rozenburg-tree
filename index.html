@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>עץ משפחת רוזנבורג – בוכינגר – קליין – עהרנשטיין</title>
+
+  <!-- Google Fonts: Frank Ruhl Libre (Headings) & Heebo (UI Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF7F2',
+            parchmentDeep: '#F2ECE1',
+            borderWarm: '#E4DACB',
+            navy: '#1B2A4A',
+            navySoft: '#EDF2F8',
+            burgundy: '#7A2E3A',
+            burgundySoft: '#F9ECEE',
+            gold: '#A67C37',
+            goldLight: '#FBF4E6',
+            olive: '#2F6F55',
+            oliveSoft: '#EAF4EF',
+            amberSoft: '#FFFBEB',
+          },
+          fontFamily: {
+            heading: ['"Frank Ruhl Libre"', 'Georgia', 'serif'],
+            body: ['Heebo', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background-color: #FAF7F2;
+      color: #1B2A4A;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Frank Ruhl Libre', Georgia, serif;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F2ECE1; }
+    ::-webkit-scrollbar-thumb { background: #CBBCA3; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A67C37; }
+
+    /* Tree Vertical Connector */
+    .tree-spine-v {
+      width: 2px;
+      background: linear-gradient(to bottom, #E4DACB, #A67C37, #E4DACB);
+    }
+
+    /* Drawer Slide (RTL: slides from left) */
+    #person-drawer {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #person-drawer.closed { transform: translateX(-100%); }
+    #person-drawer.open { transform: translateX(0); }
+
+    /* Archival Tombstone Card */
+    .tombstone-quote {
+      background: linear-gradient(180deg, #FDFBF7 0%, #F5EFE4 100%);
+      border: 1px solid #DDD2BE;
+      border-right: 4px solid #1B2A4A;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; font-size: 10pt; }
+      .no-print { display: none !important; }
+      #app-shell { display: none !important; }
+      #print-booklet { display: block !important; }
+      .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200/70 selection:text-navy">
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="no-print fixed bottom-5 left-5 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="flex-1 flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-borderWarm shadow-sm sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <!-- Title & Memorial Banner -->
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-gold flex items-center justify-center shrink-0 shadow-sm mt-0.5 border border-gold/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-14c-2.5 0-4.5 1.5-5.5 3.5M12 7c2.5 0 4.5 1.5 5.5 3.5M12 13c-3 0-5.5 1.8-7 4M12 13c3 0 5.5 1.8 7 4" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-black text-navy tracking-tight leading-snug">
+                עץ משפחת רוזנבורג – בוכינגר – קליין – עהרנשטיין
+              </h1>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-goldLight border border-gold/35 text-xs font-semibold text-navy">
+                  <span>🕯️</span>
+                  <span>לעילוי נשמת ישכר דב בן שמואל ומרגלית רוזנבורג ז"ל · י"ט בטבת</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-parchmentDeep border border-borderWarm text-xs text-slate-600 font-medium">
+                  9 דורות מאומתים · הונגריה, סלובקיה, צרפת וישראל
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button onclick="exportMarkdown()" class="px-3.5 py-2 rounded-xl bg-goldLight hover:bg-amber-100 text-gold border border-gold/35 text-sm font-semibold transition cursor-pointer">
+              ייצוא למסמך Markdown
+            </button>
+            <button onclick="printBooklet()" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-slate-800 text-white text-sm font-semibold transition shadow-sm cursor-pointer">
+              הדפסה / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Clean Navigation Tabs -->
+        <nav class="no-print flex items-center gap-2 mt-4 pt-3 border-t border-borderWarm overflow-x-auto">
+          <button onclick="switchTab('tree')" id="tab-btn-tree" class="px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer">
+            🌳 עץ היוחסין
+          </button>
+          <button onclick="switchTab('archive')" id="tab-btn-archive" class="px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer">
+            🖼️ ארכיון תמונות ומסמכים
+          </button>
+          <button onclick="switchTab('table')" id="tab-btn-table" class="px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer">
+            📋 טבלת דורות ומקורות
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+
+      <!-- ==================== TAB 1: FAMILY TREE ==================== -->
+      <section id="tab-tree" class="space-y-6">
+        <!-- Controls & Search Bar -->
+        <div class="no-print bg-white border border-borderWarm rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <div class="relative w-full sm:w-72">
+              <input
+                type="text"
+                id="tree-search"
+                oninput="renderTree()"
+                placeholder="חיפוש לפי שם, עיירה, ספר או הערה..."
+                class="w-full pr-9 pl-3 py-2 rounded-xl border border-borderWarm bg-parchment focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm"
+              />
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <button onclick="toggleDirection()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-parchmentDeep hover:bg-goldLight border border-borderWarm text-xs sm:text-sm font-medium text-navy transition cursor-pointer">
+              <span>↕️</span>
+              <span id="dir-label">סדר דורות: 1 → 9 (מההווה לעבר)</span>
+            </button>
+
+            <button onclick="toggleSiblings()" id="btn-siblings" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
+              <span>👥</span>
+              <span id="sib-label">מציג אחים ואחיות</span>
+            </button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-navy"></span> רוזנבורג</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-burgundy"></span> בוכינגר / ווייסמאן / זיידל</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span> קליין / עהרנשטיין</span>
+          </div>
+        </div>
+
+        <!-- PART A: Verified Tree (Generations 1–9) -->
+        <div id="tree-part-a" class="space-y-2"></div>
+
+        <!-- Visual Divider -->
+        <div class="relative py-6">
+          <div class="absolute inset-0 flex items-center" aria-hidden="true">
+            <div class="w-full border-t-2 border-dashed border-amber-400/70"></div>
+          </div>
+          <div class="relative flex justify-center">
+            <span class="bg-parchment px-4 py-1 rounded-full border border-amber-400 text-xs sm:text-sm font-bold text-amber-900">
+              חלק ב' — השערת המשך בסבירות גבוהה (דורשת אימות סופי)
+            </span>
+          </div>
+        </div>
+
+        <!-- PART B: Balassagyarmat Rosenburg Rabbinic Dynasty -->
+        <div id="tree-part-b" class="bg-amberSoft/70 border-2 border-dashed border-amber-400/80 rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ARCHIVE (PHOTOS & DOCUMENTS) ==================== -->
+      <section id="tab-archive" class="hidden space-y-8">
+        <!-- Embedded Local Images Gallery -->
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-navy">🖼️ גלריית תמונות ומסמכים מקוריים</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              התמונות נטענות אוטומטית מתוך תיקיית <code class="px-1.5 py-0.5 rounded bg-parchmentDeep text-navy font-mono text-xs">images/</code>. לחיצה על כל תמונה פותחת תצוגה מוגדלת.
+            </p>
+          </div>
+          <div id="archive-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Featured Get al Tnai Transcription -->
+        <div class="bg-white border border-borderWarm rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderWarm pb-3">
+            <div>
+              <span class="text-xs font-bold text-burgundy">📜 מסמך ארכיוני מרכזי — ארכיון המדינה / עיל"ם</span>
+              <h3 class="text-xl font-black text-navy mt-0.5">תעודת גט על תנאי מס' 675 — שמואל בן דוד רוזנבורג</h3>
+            </div>
+            <button onclick="openPhotoLightbox('תעודת גט על תנאי מס\' 675 — שמואל רוזנבורג', 'ארכיון המדינה — תיקי הרבנות הראשית לארץ ישראל (מתנדבי היישוב בצבא הבריטי, 1940–1941)', 'images/גט על תנאי שמואל רוזנבורג.jpg')" class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer self-start">
+              🔍 הגדל את התעודה המקורית
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-parchment border border-borderWarm rounded-xl p-4 space-y-2">
+              <div class="font-bold text-navy border-b border-borderWarm pb-1.5">פרטים שפוענחו מכתב היד בתעודה:</div>
+              <div><strong>מספר תעודה:</strong> 675</div>
+              <div><strong>שם החייל:</strong> שמואל בן דוד למשפחת רוזנבורג</div>
+              <div><strong>עיר מגורים:</strong> תל-אביב</div>
+              <div><strong>שירות צבאי:</strong> חייל בצבאות בריטניה, מספר חייל <strong>12726</strong> (או 12724) היוצא למלחמה</div>
+              <div><strong>שם האישה:</strong> מינדל בת שמואל זאב, נולדה למשפחת בוכינגר</div>
+              <div><strong>תאריך משוער:</strong> כ"ט בתשרי תש"א או תש"ב (1940–1941)</div>
+              <div><strong>חתימת החייל:</strong> "נאום שמואל רוזנבורג" (בכתב ידו המקורי)</div>
+            </div>
+            <div class="bg-parchment border border-borderWarm rounded-xl p-4 space-y-2">
+              <div class="font-bold text-navy border-b border-borderWarm pb-1.5">תוכן ההצהרה ההלכתית (נוסח הרבנות הראשית):</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                מינוי כל הנמצאים בעיר ירושלים לכתוב, לחתום ולתת גט לאשתו מינדל אם תתקבל הודעה מהשלטונות הצבאיים שהוא בכלל האבודים (MISSING) — <em>"רק אחרי עבור לפחות שנה מאותו היום שישוחררו החיילים השבויים מידי האויב"</em> — וכן הצהרה שהשליחות לא תתבטל גם אם ישוב לביתו בחופשות.
+              </p>
+              <div class="text-xs text-slate-500 pt-1">מקור: תעודת גט על תנאי מס' 675, תיקי הרבנות הראשית לארץ ישראל (ארכיון המדינה / עיל"ם).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Archival Tombstone Transcriptions -->
+        <div class="space-y-4 pt-4 border-t border-borderWarm">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-navy">🪦 נוסחי מצבות ותיעוד ארכיוני</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              אוסף נוסחי המצבות ההיסטוריות שנאספו מרשומות חברה קדישא ומגיליונות "עלי זכרון" (27, 28 ו-50). לחץ על כל כרטיס לקריאה מוגדלת.
+            </p>
+          </div>
+          <div id="archive-tombstones-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: GENERATIONS & SOURCES TABLE ==================== -->
+      <section id="tab-table" class="hidden space-y-5">
+        <div class="bg-white border border-borderWarm rounded-2xl shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-borderWarm bg-parchmentDeep/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-black text-navy">טבלת דורות ומקורות מלאה (דורות 1–9 + חלק ב')</h2>
+              <p class="text-xs text-slate-600">לחץ על כל שורה לפתיחת הכרטיס המלא.</p>
+            </div>
+            <span id="table-count" class="text-xs font-bold text-gold bg-white px-3 py-1 rounded-full border border-borderWarm self-start sm:self-auto"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-parchment border-b border-borderWarm text-xs text-navy font-bold">
+                <tr>
+                  <th class="px-4 py-3 whitespace-nowrap">דור</th>
+                  <th class="px-4 py-3">שם</th>
+                  <th class="px-4 py-3">תאריכים ומקומות</th>
+                  <th class="px-4 py-3">תפקיד והערות עיקריות</th>
+                  <th class="px-4 py-3">מקור</th>
+                </tr>
+              </thead>
+              <tbody id="table-body" class="divide-y divide-borderWarm/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print border-t border-borderWarm bg-white py-4 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>ארכיון משפחת רוזנבורג – בוכינגר – קליין – עהרנשטיין · כל ההערות האישיות נשמרות מקומית בדפדפן.</span>
+        <button onclick="resetLocalNotes()" class="text-slate-400 hover:text-burgundy underline transition cursor-pointer">
+          איפוס הערות מקומיות
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== PERSON SLIDE-OVER DRAWER ==================== -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="no-print fixed inset-0 bg-navy/40 backdrop-blur-[1px] z-40 hidden"></div>
+  <aside id="person-drawer" class="no-print fixed top-0 left-0 h-full w-full sm:w-[500px] md:w-[560px] bg-white border-r border-borderWarm shadow-2xl z-50 closed flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-borderWarm bg-parchmentDeep/70">
+      <div class="flex items-center gap-2">
+        <span id="drawer-gen-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy text-white"></span>
+        <span id="drawer-branch-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full border"></span>
+      </div>
+      <button onclick="closeDrawer()" class="w-8 h-8 rounded-xl hover:bg-borderWarm/60 text-slate-600 font-bold transition cursor-pointer flex items-center justify-center" aria-label="סגור">✕</button>
+    </div>
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-5 sm:p-6"></div>
+  </aside>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="no-print fixed inset-0 bg-navy/80 backdrop-blur-xs z-[60] hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-parchment rounded-2xl border border-gold/40 shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 relative">
+      <button onclick="closeLightbox()" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-white border border-borderWarm hover:bg-parchmentDeep text-navy font-bold cursor-pointer flex items-center justify-center">✕</button>
+      <div id="lightbox-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINT-ONLY BOOKLET ==================== -->
+  <div id="print-booklet" class="hidden p-6 max-w-4xl mx-auto"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE VERIFIED DATASET (PART A: GEN 1–9 | PART B: BALASSAGYARMAT)
+    // =========================================================================
+    const PEOPLE = [
+      // --- PART A: VERIFIED LINEAGE (GEN 1 - GEN 9) ---
+      {
+        id: 'yael', part: 'A', generation: 1, branch: 'core', isSibling: false,
+        name: 'יעל ליפשיץ (לבית פרידמן)',
+        dates: '',
+        place: 'ישראל',
+        role: 'דור 1 — שורש העץ',
+        spouse: 'יהודה ליפשיץ',
+        bio: 'נשואה ליהודה ליפשיץ. עץ זה מתעד את שושלת אמה פנינה, דרך סבה ישכר דב רוזנבורג ז"ל, 9 דורות אחורה אל הונגריה, סלובקיה וצרפת.',
+        tombstone: '',
+        source: 'מידע משפחתי',
+        image: ''
+      },
+      {
+        id: 'pnina', part: 'A', generation: 2, branch: 'core', isSibling: false,
+        name: 'פנינה פרידמן (לבית רוזנבורג)',
+        dates: '',
+        place: 'ישראל',
+        role: 'דור 2 — אם יעל',
+        spouse: '',
+        bio: 'בתם של ישכר דב וגאולה רוזנבורג. אחת מ-5 אחיות.',
+        tombstone: '',
+        source: 'מידע משפחתי',
+        image: ''
+      },
+      {
+        id: 'dov', part: 'A', generation: 3, branch: 'rosenburg', isSibling: false,
+        name: 'ישכר דב רוזנבורג ז"ל',
+        dates: 'נפטר י"ט בטבת תשפ"ד (31.12.2023)',
+        place: 'הונגריה ← תל אביב · באר יעקב · בני ברק · קבור באלעד',
+        role: 'דור 3 — אבי פנינה (יארצייט י"ט בטבת)',
+        spouse: 'גאולה (לאה) לבית שפיצר (אבי 5 בנות, בהן פנינה)',
+        bio: 'עלה עם משפחתו מהונגריה לפני השואה, גדל בתל אביב, למד בישיבת באר יעקב, שירת בצה"ל, ובסוף ימיו התגורר בבני ברק. אב ל-5 בנות (בהן פנינה). נקבר בבית העלמין אלעד, חלקה ג-3, שורה כט, מקום 26 (חברה קדישא פתח תקווה).',
+        tombstone: 'ישכר דב רוזנבורג ז"ל · בן שמואל ומרגלית · תאריך פטירה: 31 בדצמ\' 2023 (י"ט בטבת תשפ"ד) · אלעד – חלקה ג-3, שורה כט, מקום 26 (ח"ק פתח תקווה).',
+        source: 'רשומת חברה קדישא פתח תקווה; מידע משפחתי',
+        image: ''
+      },
+      {
+        id: 'esther', part: 'A', generation: 3, branch: 'rosenburg', isSibling: true,
+        name: 'אסתר עצמוני ז"ל (לבית רוזנבורג)',
+        dates: 'נפטרה אוגוסט 2013 (הלוויה 28.08.2013)',
+        place: 'עומר, ישראל',
+        role: 'אחות ישכר דב · שחקנית ברידג\' מוכרת',
+        spouse: 'פרופ\' עוזי (עזי) עצמוני',
+        bio: 'אחותו של ישכר דב רוזנבורג. הייתה שחקנית ברידג\' מוכרת ורעייתו של פרופ\' עוזי (עזי) עצמוני. נפטרה באוגוסט 2013; ההלוויה התקיימה ב-28.08.2013 בבית העלמין בעומר (שבעה ברח\' הגפן 12, עומר). ילדיהם: דניאלה, דידי ועפרה (להב). במודעת האבל צוינו אחיה דב רוזנבורג ורבקה קיפניס.',
+        tombstone: '',
+        source: 'מודעת אבל (אתר אבלים, "הארץ" ו"ידיעות אחרונות"); פורום התאגדות הברידג\' הישראלית',
+        image: ''
+      },
+      {
+        id: 'rivka', part: 'A', generation: 3, branch: 'rosenburg', isSibling: true,
+        name: 'רבקה קיפניס (לבית רוזנבורג)',
+        dates: '',
+        place: 'ישראל',
+        role: 'אחות ישכר דב ואסתר עצמוני ז"ל',
+        spouse: '',
+        bio: 'אחותם של ישכר דב רוזנבורג ז"ל ואסתר עצמוני ז"ל.',
+        tombstone: '',
+        source: 'מודעת האבל של אסתר עצמוני (אבלים); מידע משפחתי',
+        image: ''
+      },
+      {
+        id: 'shmuel', part: 'A', generation: 4, branch: 'rosenburg', isSibling: false,
+        name: 'שמואל (Sam) רוזנבורג ז"ל (בן דוד)',
+        dates: 'יוני 1904 – ט\' באלול תש"מ (21.08.1980)',
+        place: 'נולד בבאלאשדיארמאט, הונגריה ← תל אביב · קבור בחולון (ת"א דרום)',
+        role: 'דור 4 — אבי ישכר דב · מתנדב בצבא הבריטי במלחה"ע ה-2',
+        spouse: 'מינדל / מרגלית לבית בוכינגר',
+        bio: 'עלה מהונגריה לתל אביב לפני השואה. במלחמת העולם השנייה התנדב לשירות בצבא הבריטי (מספר חייל 12726 / 12724) וחתם בכתב ידו על תעודת "גט על תנאי" מס\' 675 של הרבנות הראשית לארץ ישראל (ככל הנראה תשרי תש"א/תש"ב, 1940–1941) למניעת עגינות אשתו מינדל. לפי המסורת המשפחתית שהה בשבי כשנה בזמן שאשתו נותרה בתל אביב.',
+        tombstone: 'שמואל רוזנבורג ז"ל · בן דוד · תאריך פטירה: ט\' אלול תש"מ | 21 באוג\' 1980 · חולון (תל אביב דרום).',
+        featuredDoc: {
+          title: 'תעודת גט על תנאי מס\' 675 (כתב ידו וחתימתו המקורית)',
+          caption: 'אני הח"מ שמואל בן דוד למשפחת רוזנבורג מעיר תל-אביב, חייל בצבאות בריטניה מספר 12726 היוצא למלחמה... לאשתי מינדל בת שמואל זאב נולדה למשפחת בוכינגר.',
+          image: 'images/גט על תנאי שמואל רוזנבורג.jpg'
+        },
+        source: 'תעודת גט על תנאי מס\' 675 (ארכיון המדינה / עיל"ם); רשומת חברה קדישא חולון; עלי זכרון גיליון 27 (עמ\' מג); Blank Family Genealogy; מידע משפחתי',
+        image: ''
+      },
+      {
+        id: 'mindel', part: 'A', generation: 4, branch: 'buchinger', isSibling: false,
+        name: 'מינדל / מרגלית (Margit) רוזנבורג ז"ל (לבית בוכינגר)',
+        dates: 'דצמבר 1904 – ט\' באלול תשנ"ב (06.09.1992)',
+        place: 'נולדה בוואץ (Vác), הונגריה ← תל אביב · קבורה בחולון',
+        role: 'דור 4 — אם ישכר דב · בת שמואל זאב וריזל בוכינגר',
+        spouse: 'שמואל רוזנבורג ז"ל',
+        bio: 'בת שמואל זאב (וואלף) וריזל בוכינגר. שמה הלועזי בהונגריה היה Margit (שעוברת בישראל למרגלית) ושמה היהודי מינדל. עלתה לארץ ישראל לפני השואה. נפטרה בט\' באלול תשנ"ב — בדיוק באותו תאריך עברי כמו בעלה, 12 שנה אחריו!',
+        tombstone: 'מינדל רוזנבורג ז"ל · בת שמואל זאב · תאריך פטירה: ט\' אלול תשנ"ב | 6 בספט\' 1992 · חולון.',
+        source: 'רשומת חברה קדישא חולון; תעודת גט על תנאי מס\' 675 (ארכיון המדינה); עלי זכרון גיליון 27 (עמ\' מג); Blank Family Genealogy',
+        image: 'images/Margit Rosenberg.jfif'
+      },
+      // Siblings of Mindel (6)
+      {
+        id: 'nandor', part: 'A', generation: 4, branch: 'buchinger', isSibling: true,
+        name: 'ר\' חזקיה פייבל (נאנדור / Nandor) בוכינגר',
+        dates: 'ח\' בתשרי תרנ"ט (24.09.1898) – י\'/ז\' בתמוז תשכ"ז (15.07.1967)',
+        place: 'וואץ, הונגריה ← שטרסבורג וקולמאר, צרפת',
+        role: 'אח מינדל · סוחר טקסטיל בצרפת',
+        spouse: 'מארי גולדברג (נישאו 1930)',
+        bio: 'היגר לשטרסבורג ב-1925 ועסק בטקסטיל. נשא ב-1930 את מארי גולדברג (4 ילדים, בהם פול בוכינגר). נפטר בקולמאר שבצרפת.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג); Blank Family Genealogy',
+        image: 'images/Nandor Buchinger.jpg'
+      },
+      {
+        id: 'yeshaya_buch', part: 'A', generation: 4, branch: 'buchinger', isSibling: true,
+        name: 'ר\' ישעיה בוכינגר הי"ד',
+        dates: 'נספה בשואה',
+        place: 'הונגריה',
+        role: 'אח מינדל',
+        spouse: '',
+        bio: 'אחיה של מינדל/מרגלית בוכינגר. נספה בשואה הי"ד.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג)',
+        image: ''
+      },
+      {
+        id: 'baila_buch', part: 'A', generation: 4, branch: 'buchinger', isSibling: true,
+        name: 'מרת בילא בוכינגר ע"ה',
+        dates: 'כ"ח בסיוון תרס"א (1901) – י"ב באדר א\' תש"ס (2000)',
+        place: 'קיש-אלוועד ← לונג איילנד, ארה"ב',
+        role: 'אחות מינדל · אם ר\' מיכאל בוכינגר והב\' ישעיה הי"ד',
+        spouse: 'בן דודה ר\' חזקיה פייבל בוכינגר (בן ר\' יצחק)',
+        bio: 'נישאה ב-תרפ"א לבן דודה ר\' חזקיה פייבל בוכינגר (תלמיד ה"שבט מישור" וה"דעת סופר"). בנם הב\' ישעיה הי"ד כתב את יומן ה"טאג-בוך" המשפחתי המפורסם, ובנם ר\' מיכאל בוכינגר מסקווירא תיעד את תולדות המשפחה ושיקם את בית העלמין בליפובה.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' לט–מא, מג)',
+        image: ''
+      },
+      {
+        id: 'yaakov_yehuda_buch', part: 'A', generation: 4, branch: 'buchinger', isSibling: true,
+        name: 'ר\' יעקב יהודה בוכינגר הי"ד',
+        dates: 'נעקד"ה י"ח–כ\' בתמוז תש"ד (1944)',
+        place: 'הונגריה',
+        role: 'אח מינדל',
+        spouse: '',
+        bio: 'אחיה של מינדל/מרגלית. נספה על קידוש השם בשואה בי"ח–כ\' בתמוז תש"ד (1944).',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג)',
+        image: ''
+      },
+      {
+        id: 'simcha_bunem', part: 'A', generation: 4, branch: 'buchinger', isSibling: true,
+        name: 'ר\' שמחה בונם בוכינגר ע"ה',
+        dates: 'נפטר כ\' בסיוון תשמ"ד (1984)',
+        place: 'שטרסבורג, צרפת',
+        role: 'אח מינדל',
+        spouse: 'אלישבע ע"ה (נפטרה ו\' בתשרי תשס"ו / 2005)',
+        bio: 'אחיה של מינדל/מרגלית. התגורר בשטרסבורג שבצרפת.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג)',
+        image: ''
+      },
+      {
+        id: 'amram_buch', part: 'A', generation: 4, branch: 'buchinger', isSibling: true,
+        name: 'ר\' עמרם בוכינגר ע"ה',
+        dates: 'נפטר כ"ח באייר תשמ"א (1981)',
+        place: 'ניו יורק, ארה"ב',
+        role: 'אח מינדל',
+        spouse: '',
+        bio: 'אחיה של מינדל/מרגלית. נפטר בניו יורק בכ"ח באייר תשמ"א (1981).',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג)',
+        image: ''
+      },
+
+      // --- GENERATION 5 ---
+      {
+        id: 'david_rosenburg', part: 'A', generation: 5, branch: 'rosenburg', isSibling: false,
+        name: 'דוד רוזנבורג',
+        dates: 'חי לפחות ב-1904',
+        place: 'באלאשדיארמאט, הונגריה',
+        role: 'דור 5 — אבי שמואל רוזנבורג',
+        spouse: '',
+        bio: 'התגורר בבאלאשדיארמאט שבהונגריה (לפחות בשנת 1904). נזכר כאבי שמואל על מצבתו ובגט על תנאי ("שמואל בן דוד"). סבירות גבוהה מאוד לזיהויו עם ר\' דוד ראזענבורג הי"ד בן ר\' חיים אהרן מבאלאשדיארמאט (ראו חלק ב\' למטה).',
+        tombstone: '',
+        source: 'תעודת גט על תנאי מס\' 675; רשומת ח"ק חולון; Blank Family Genealogy',
+        image: ''
+      },
+      {
+        id: 'shmuel_zev', part: 'A', generation: 5, branch: 'buchinger', isSibling: false,
+        name: 'ר\' שמואל זאב (וואלף) בוכינגער ע"ה',
+        dates: 'ה\' בשבט תרל"ב (1872) – ז\' באייר תרצ"ח (1938)',
+        place: 'נולד באלשא-וואראד · קיש-אלוועד ← וואץ (נפטר בן 66)',
+        role: 'דור 5 — אבי מינדל · ירא ושלם ובעל חסד',
+        spouse: 'מרת ריזל (ריזא) לבית קליין הכהן',
+        bio: 'ככל הנראה נקרא "שמואל וואלף" ע"ש מרן ה"כתב סופר" שנפטר ימים אחדים קודם לידתו (י"ט בטבת תרל"ב). סנדקו היה סבו מצד אמו ליפאלד (יהודה) ווייסמאן. גר בקיש-אלוועד ובימי מלה"ע ה-1 עבר לוואץ. היה ירא ושלם ובעל חסד.',
+        tombstone: 'אבינו האב הרחמן, מוקיר ורחים רבנן, בניך גדלת לתורה, איש כשר וישר באדם היית, ביתך פתחת לרוחה לעניים ודלים... ר\' שמואל וואלף בוכינגער ע"ה בן הצדיק ר\' אשר ז"ל, נפטר בן ס"ו שנים ביום ז\' אייר תרצ"ח, שם אמו בילא.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מב–מג); מאטריקל לעווא; מצבתו בוואץ; Blank Family Genealogy',
+        image: 'images/Shmuel Zev Buchinger.jpg'
+      },
+      {
+        id: 'rizel', part: 'A', generation: 5, branch: 'klein', isSibling: false,
+        name: 'מרת ריזל (ריזא) בוכינגער (לבית קליין הכהן)',
+        dates: 'י"ב בכסלו תרל"ג (12.12.1872) – ט"ו באלול תשכ"ה (11.09.1965)',
+        place: 'נולדה בטירנוי (טרנבה) ← וואץ ← נפטרה בשטרסבורג (בת 92)',
+        role: 'דור 5 — אם מינדל · בת הג"ר אברהם מאיר הכהן קליין',
+        spouse: 'ר\' שמואל זאב (וואלף) בוכינגער ע"ה',
+        bio: 'בתו של הג"ר אברהם מאיר הכהן קליין. שרדה את השואה ועברה לצרפת ליד בניה. אחיה: ר\' שמשון (טירנוי), ר\' מרדכי, ר\' יחיאל מיכאל, ר\' משה יהודה (שטרסבורג), אשת הרב אהרן ווייס (ווינה), מרת טשארנא.',
+        tombstone: 'אשה צנועה בכל דרכיה, ישרה ותמימה במעשיה, ה"ה מרת ריזל בת מהור"ר אברהם מאיר הכהן ואשת ר\' שמואל זאב בוכינגער, נפטרה ונקברה ביום ט"ו אלול תשכ"ה.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג, נ); Blank Family Genealogy',
+        image: ''
+      },
+
+      // --- GENERATION 6 ---
+      {
+        id: 'osher', part: 'A', generation: 6, branch: 'buchinger', isSibling: false,
+        name: 'ר\' אשר בוכינגער ז"ל',
+        dates: 'ת"ר/תר"ג (1840/1843) – אב תרצ"ז (יולי 1937, בן 94–97)',
+        place: 'שוראן / Fakovezekeny ← אלשא-וואראד ← סומבטהיי (שטיינמאנגר)',
+        role: 'דור 6 — חתן חורגו של בעל "ליקוטי חבר בן חיים" (תלמיד החת"ם סופר)',
+        spouse: 'מרת בילא (בעטי) לבית ווייסמאן',
+        bio: 'ישב באלשא-וואראד ובמלה"ע ה-1 עבר לסומבטהיי (סאמבאטהעלי / שטיינמאנגר). 8 צאצאיו (אחי שמואל זאב): ר\' יצחק אייזיק ("ראש הישיבה" אצל ר\' יהודה גרינוואלד), ר\' שמואל וואלף, ר\' דניאל (מזכיר קהילת סומבטהיי, תלמיד ה\'שבט סופר\'), ר\' יוסף שאול (תלמיד ה\'שבט סופר\', נקרא בעצת הלקוחב"ח ע"ש בעל \'שואל ומשיב\'), ר\' מלכיאל ור\' פסח הי"ד (תלמידי ה\'שבט סופר\'), פראדל דאווידאוויטש ומרים קליין הי"ד.',
+        tombstone: 'איש אמונה לב טוב ומטיב לכל, צדיק במעשיו תמים... ר\' אשר בן מו"ה יצחק בוכינגער, חתן חורגו של הגאון הקדוש ר\' פייבל פלויט זצוק"ל אבד"ק שוראן זי"ע... ושם אמו הינדל.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מג–מה) וגיליון 28 (עמ\' עח–עט); מפקד תרכ"ט; Blank Family Genealogy',
+        image: ''
+      },
+      {
+        id: 'baila_weissman', part: 'A', generation: 6, branch: 'buchinger', isSibling: false,
+        name: 'מרת בילא (בעטי) בוכינגער (לבית ווייסמאן)',
+        dates: 'תר"י (1850) – כ"ו באלול תר"ן (1890, בת ~40)',
+        place: 'סוודין (Szogyen) ← אלשא-וואראד · קבורה בנאדי-שאללא',
+        role: 'דור 6 — גדלה בבית דודה בעל "ליקוטי חבר בן חיים" זצ"ל',
+        spouse: 'ר\' אשר בוכינגער ז"ל',
+        bio: 'כשנתייתמה מאמה מרת פעסל, גדלה יחד עם 3 אחיותיה בבית דודתה הרבנית מלכה ובעלה הגאון רבי חזקיה פייבל פלויט זצ"ל אב"ד שוראן (1818–1894, מגדולי תלמידי החת"ם סופר ומחבר "ליקוטי חבר בן חיים") שגידלו אותן כבנותיהם. הרב פלויט הזכירה בהקדמת ספרו: "הצדקת אשר נתגדלה בביתי מרת בילא בוכינגער ע"ה". מצבתה התגלתה מחדש בניסן תשע"ו בעת שיקום בית החיים הישן בנאדי-שאללא.',
+        tombstone: 'האשה הכבודה והצנעה מ\' בילא אשת ה\' אשר בוכינגער תושב וואראד התחתון, נפטרה ביום ה\' כ"ו אלול שנת תר"ן... שם אביה יהודא שם אמה פעסל.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מד, מו); הקדמת \'ליקוטי חבר בן חיים\'',
+        image: ''
+      },
+      {
+        id: 'avraham_meir_klein', part: 'A', generation: 6, branch: 'klein', isSibling: false,
+        name: 'הגאון רבי אברהם מאיר הכהן קליין זצ"ל',
+        dates: 'ל"ג בעומר תר"ד (1844) – ה\' בטבת תרפ"ד (1923, בן 80)',
+        place: 'נולד בסמאלעניץ ← טירנוי (טרנבה)',
+        role: 'דור 6 — מייסד הקהילה החרדית בטירנוי · מחבר "אמרי אברהם"',
+        spouse: 'מרת רבקה (רוזה) לבית עהרנשטיין הכהן',
+        bio: 'מייסד הקהילה החרדית (האורתודוקסית) בטירנוי (טרנבה) ומחבר הספר "אמרי אברהם". תלמיד ה"אך פרי תבואה" מליסקא, ה"מהר"ם שיק" ביערגן, ר\' חיים מילר בנאדאש ור\' בנימין זאב פוקס אב"ד סערעד. נישא בסקאליץ בי"ג בכסלו תרל"א (1870) ע"י אב"ד סקאליץ ר\' בירך אברהם טינטנער.',
+        tombstone: 'הרבני הגדול בתורה ועמוד היראה מו"ה אברהם מאיר הכהן זצ"ל בן הר"ר יחיאל הכהן קליין ז"ל... ידו יסדה קהל אמונים ובית ועד לחכמים... עומד בפרץ כארי ושפל ברך... ה\' טבת תרפ"ד.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מח–נ); הקדמת \'אמרי אברהם\'; מאטריקל סקאליץ',
+        image: ''
+      },
+      {
+        id: 'rivka_klein', part: 'A', generation: 6, branch: 'klein', isSibling: false,
+        name: 'מרת רבקה (רוזה) קליין (לבית עהרנשטיין הכהן)',
+        dates: 'י"ח באלול תר"ח (1848) – י\' בניסן תרפ"ה (1925, בת 75)',
+        place: 'נולדה בסקאליץ ← טירנוי (טרנבה)',
+        role: 'דור 6 — בת ר\' אשר הכהן עהרנשטיין (תלמיד החת"ם סופר)',
+        spouse: 'הגאון רבי אברהם מאיר הכהן קליין זצ"ל',
+        bio: 'בתו של ר\' אשר הכהן עהרנשטיין מסקאליץ (תלמיד החת"ם סופר) ומרת מחלה. רעיית הג"ר אברהם מאיר הכהן קליין ואם מרת ריזל בוכינגר.',
+        tombstone: 'אשת חבר מפורסמת במעשיה, האשה החשובה מרת רבקה אשת הרבני המובהק הצדיק המפורסם מיקירי קהלתנו מו"ה אברהם מאיר קליין הכהן זצ"ל, ובת איש כהן יר"א כ"ה אשר עהרענשטיין מסקאליטץ... י\' ניסן תרפ"ה, וש"א מחלה.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מט); מאטריקל סקאליץ; Blank Family Genealogy',
+        image: 'images/Klein Rifka.jpg'
+      },
+
+      // --- GENERATION 7 (4 VERIFIED COUPLES) ---
+      {
+        id: 'yitzchak_buchinger', part: 'A', generation: 7, branch: 'buchinger', isSibling: false,
+        name: 'ר\' יצחק בוכינגער ז"ל ומרת הינדל לבית ראטה',
+        dates: 'יצחק: נפטר תרכ"ו–תרכ"ט (1866–1869) | הינדל: ילידת תקס"ג (1803)',
+        place: 'שוראן / סלעפשעני',
+        role: 'דור 7 — הורי ר\' אשר בוכינגער · מלמד תינוקות',
+        spouse: 'זוג נשוי',
+        bio: 'ר\' יצחק שימש מלמד תינוקות ונפטר צעיר לימים (בין תרכ"ו לתרכ"ט). רעייתו מרת הינדל לבית ראטה נולדה בשוראן בשנת תקס"ג (1803). צאצאיהם: ר\' אשר, ר\' קלמן, ר\' דניאל ור\' יחזקאל.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מה–מו); מפקד תרכ"ט; יומן \'טאג-בוך\'',
+        image: ''
+      },
+      {
+        id: 'yehuda_weissman', part: 'A', generation: 7, branch: 'buchinger', isSibling: false,
+        name: 'ר\' יהודה (ליפאלד) ווייסמאן ומרת פעסל לבית זיידל',
+        dates: 'יהודה: נפטר אחר תרל"ב (1872) | פעסל: נפטרה אחר תרכ"ד (1864)',
+        place: 'הונגריה / שוראן',
+        role: 'דור 7 — הורי מרת בילא · פעסל אחות הרבנית מלכה פלויט',
+        spouse: 'זוג נשוי',
+        bio: 'ר\' יהודה שימש סנדק לנכדו ר\' שמואל וואלף בשנת תרל"ב (1872). רעייתו מרת פעסל הייתה אחותה של הרבנית מלכה אשת בעל "ליקוטי חבר בן חיים"; לאחר פטירתה הניחה 4 יתומות (בילא בוכינגער, פעלדהיים, שאהנבערגער ולעווינגער) שגדלו בבית דודתן הרבנית מלכה ובעלה הרב פלויט.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מו–מז); \'ליקוטי חבר בן חיים\' ח"ד',
+        image: ''
+      },
+      {
+        id: 'yechiel_klein', part: 'A', generation: 7, branch: 'klein', isSibling: false,
+        name: 'ר\' יחיאל מיכאל הכהן קליין ומרת חילא לבית הויזער',
+        dates: 'יחיאל מיכאל: תקע"ג–י"ח בשבט תרל"ט (1813–1879) | חילא: תקע"ג–י"ט בשבט תרנ"א (1813–1891)',
+        place: 'ליסק / נאדאס ← סמאלעניץ · קבורים בטירנוי',
+        role: 'דור 7 — הורי הג"ר אברהם מאיר הכהן קליין',
+        spouse: 'זוג נשוי',
+        bio: 'ר\' יחיאל מיכאל נולד בליסק בתקע"ג (1813), התגורר בסמאלעניץ ונקבר בטירנוי. רעייתו מרת חילא (איווא) לבית הויזער נולדה בנאדאס בתקע"ג ונפטרה בגיל 78 בטירנוי (28.01.1891).',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' נ); מאטריקל טירנוי; חוברת דוד בלאנק',
+        image: ''
+      },
+      {
+        id: 'osher_ehrenstein', part: 'A', generation: 7, branch: 'klein', isSibling: false,
+        name: 'ר\' אשר הכהן עהרנשטיין ז"ל ומרת מחלה לבית גרינבוים',
+        dates: 'אשר: תקע"א–כ"ד באדר ב\' תרמ"ג (1811–1883) | מחלה: תק"ע–ו\' בשבט תרנ"ו (1810–1896)',
+        place: 'סקאליץ (Skalica)',
+        role: 'דור 7 — תלמיד מרן החתם סופר זצ"ל!',
+        spouse: 'נישאו בר"ח אלול תקצ"ז (1837)',
+        bio: 'תלמיד מרן החתם סופר זצ"ל — בהקדמת \'חידושי חת"ס השלם\' (בבא בתרא) מובא כתב-יד מחידושי החת"ם סופר השייך לו ("הב\' הח\' המשכיל והנחמד אשר כ"ץ עהרנשטיין מק\' סקאליטץ"). אביה של מרת רבקה קליין.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' נ–נא); מאטריקל סקאליץ; הקדמת \'חידושי חת"ס השלם\'',
+        image: ''
+      },
+
+      // --- GENERATION 8 (3 VERIFIED ROOTS) ---
+      {
+        id: 'daniel_buchinger', part: 'A', generation: 8, branch: 'buchinger', isSibling: false,
+        name: 'ר\' דניאל בוכינגער ז"ל (משוער ב\'עלי זכרון\')',
+        dates: 'נפטר קודם תר"ו (1846)',
+        place: 'הונגריה עילית / אזור שוראן',
+        role: 'דור 8 — אבי משפחת בוכינגער בהונגריה (אבי ר\' יצחק)',
+        spouse: '',
+        bio: 'לפי מסורת המשפחה וראיות ממטריקל קאטה, אבי משפחת בוכינגער בהונגריה ואביו של ר\' יצחק בוכינגער.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' מה–מו) וגיליון 28 (עמ\' עח–עט)',
+        image: ''
+      },
+      {
+        id: 'yitzchak_chaim_zeidel', part: 'A', generation: 8, branch: 'buchinger', isSibling: false,
+        name: 'הקצין ר\' יצחק חיים זיידל ז"ל ומרת פראדל (בת מינקא)',
+        dates: 'יצחק חיים: תק"ס–כ\' באדר תרט"ו (1800–1855) | פראדל: נפטרה כ"ו באדר תרכ"ח (1868)',
+        place: 'נולד בשוראן · טשאהי · קבור בטשוס',
+        role: 'דור 8 — חמיו של בעל "ליקוטי חבר בן חיים" ושל ר\' יהודה ווייסמאן',
+        spouse: 'זוג נשוי',
+        bio: 'איש חיל ומוקיר רבנן מכפר טשאהי. חמיו של בעל \'ליקוטי חבר בן חיים\', של ר\' ישעיה בייערן אב"ד שאראש-פאטאק ושל ר\' יהודה ווייסמאן. רעייתו פראדל נספדה בספר \'ליקוטי חבר בן חיים\'. הערת מסורת: קיימת מסורת משפחתית של ייחוס לסבא קדישא משפאלע ("השפאלע זיידע" זי"ע), שפרטי חוליותיה טעונים בירור.',
+        tombstone: 'איש חיל רב פעלים מוקר רבנן, דהוה לי\' חתנין רבנן מתהלך בתמי\' ישר הקצין הר\' איצק חיים זיידל מכפר טשאהי, שם אביו יעקב ושם אמו בילה.',
+        source: 'עלי זכרון גיליון 27 (עמ\' מז–מח); מצבתו בטשוס',
+        image: ''
+      },
+      {
+        id: 'yechezkel_ehrenstein', part: 'A', generation: 8, branch: 'klein', isSibling: false,
+        name: 'הנגיד וראש המדינה ר\' יחזקאל כ"ץ עהרנשטיין [בר"ז] ומרת חנה',
+        dates: 'יחזקאל: תק"מ–י"ב בשבט תרי"ב (1780–1852) | חנה: תק"מ–ט"ז בסיוון תרט"ו (1780–1855)',
+        place: 'סקאליץ (Skalica)',
+        role: 'דור 8 — ראש המדינה · נזכר ישירות בשו"ת חתם סופר!',
+        spouse: 'חנה (Anna Szibenschein)',
+        bio: 'ראש המדינה ומנהיג ציבור, הנזכר ישירות בשו"ת חתם סופר (חלק חו"מ סי\' קל"ח: "מו"ה יחזקאל כ"ץ מסקאליטץ"). מופיע כ"קצין ונגיד" ברשימות תורמי ספרים רבות (תקע"א–תר"ו). בניהם: ר\' יעקב צבי ור\' אשר.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 27 (עמ\' נא); שו"ת חתם סופר חו"מ סי\' קל"ח; מאטריקל ומפקד תר"ח בסקאליץ',
+        image: ''
+      },
+
+      // --- GENERATION 9 (DEEPEST VERIFIED) ---
+      {
+        id: 'yaakov_zeidel', part: 'A', generation: 9, branch: 'buchinger', isSibling: false,
+        name: 'ר\' יעקב זיידל ומרת בילה',
+        dates: 'המחצית השנייה של המאה ה-18',
+        place: 'שוראן / הונגריה',
+        role: 'דור 9 — הורי הקצין ר\' יצחק חיים זיידל',
+        spouse: 'זוג נשוי',
+        bio: 'הדורות הקדומים ביותר המאומתים בעץ — הוריו של הקצין ר\' יצחק חיים זיידל (יליד תק"ס / 1800).',
+        tombstone: '',
+        source: 'נוסח מצבת בנם בטשוס (עלי זכרון גיליון 27, עמ\' מז)',
+        image: ''
+      },
+
+      // --- PART B: SEPARATE SECTION — BALASSAGYARMAT ROSENBURG DYNASTY ---
+      {
+        id: 'hyp_david', part: 'B', generation: 5, branch: 'hypothesis', isSibling: false,
+        name: 'ר\' דוד ראזענבורג הי"ד (בן ר\' חיים אהרן)',
+        dates: 'נספה בשואה הי"ד',
+        place: 'באלאשדיארמאט, הונגריה',
+        role: 'השערת זיהוי עם דוד אבי שמואל (דור 5)',
+        spouse: '',
+        bio: 'נמנה בין בניו של ר\' חיים אהרן בבאלאשדיארמאט לצד אחיו הגה"צ ר\' מנחם צבי אב"ד נאדפאלי (בעל "זכרון מנחם") ור\' שמואל ראזענבורג ז"ל. נספה בשואה הי"ד.',
+        tombstone: '',
+        source: 'עלי זכרון גיליון 50 (עמ\' י)',
+        image: ''
+      },
+      {
+        id: 'hyp_chaim_aharon', part: 'B', generation: 6, branch: 'hypothesis', isSibling: false,
+        name: 'הרה"צ רבי חיים אהרן (אדולף) ראזענבורג ומרת בלומלא לבית עלפער',
+        dates: 'חיים אהרן: תקפ"ז–י"ב בכסלו תר"ע (1826–1909) | בלומלא: תקצ"ו–כ"ז בתמוז תרע"א (1911)',
+        place: 'באלאשדיארמאט, הונגריה',
+        role: 'תלמיד חכם וסוחר · אחי בעל "יד יוסף" ו"דברי יוסף"',
+        spouse: 'זיוו"ר: דבורה עלפער | זיוו"ש: אחותה בלומלא עלפער',
+        bio: 'אשתו הראשונה דבורה עלפער נפטרה בלידה בתרי"ג, ואחריה נשא את אחותה בלומלא בת ר\' אהרן ורבקה עלפער (ממשפחת ר\' אליהו עלעפטער שגרה בבאלאשדיארמאט משנת ת"מ / 1680). לפני פטירתו הבטיח "מובטחני שלא תמוש התורה מפי זרע אבי ז"ל", ונקבר בדרך נס לצד אביו בבית החיים הישן 79 שנה אחריו. אחיו: הגה"צ רבי יוסף יוזפא ראזענבורג (1828–1905), אב"ד פישפיק-לאדאן ומחבר "יד יוסף" ו"דברי יוסף". שתיים מבנותיו של ר\' חיים אהרן (דבורה קריינער ולאה ראטענבערג) גרו בוואץ — עיר משפחת בוכינגר!',
+        tombstone: 'איש צדיק תמים אשר צוה לבלתי יחרת על מצבתו זולתי זאת כי גידל את בניו ובנותיו על דרך התורה והיראה, מהו\' חיים אהרן בן ראכלי ז"ל, עלה לגנזי מרומים בן פ"ד שנה ביום י"ב כסלו תר"ע, בצד אביו הגאון הקדוש מהו\' מנחם צבי ז"ל.',
+        source: 'עלי זכרון גיליון 50 (עמ\' ז–יד); Geni ונוסח המצבה',
+        image: 'images/haim_ruzenburg.png'
+      },
+      {
+        id: 'hyp_menachem_tzvi', part: 'B', generation: 7, branch: 'hypothesis', isSibling: false,
+        name: 'הגה"ק רבי מנחם צבי (מענדל הרש) ראזענבורג ומרת רכלי לבית קליין',
+        dates: 'מנחם צבי: תקס"ד–ג\' באלול תקצ"א (1804–1831) | רכלי: נפטרה ד\' דחוה"מ סוכות תר"ל (1869)',
+        place: 'באלאשדיארמאט, הונגריה',
+        role: 'תלמיד מובהק של מרן החתם סופר · ראש ישיבה בבאלאשדיארמאט',
+        spouse: 'רכלי בת הקצין והנגיד ר\' יוסף יוזפא קליין ומרת שבע',
+        bio: 'תלמיד מובהק של מרן החתם סופר בפרשבורג (נזכר בשו"ת חת"ס אה"ע ח"ב סי\' קמ"ד). עמד בראש ישיבה בבאלאשדיארמאט בפקודת המהר"ם א"ש, ורבים מתלמידיו נעשו גדולי הדור. נפטר במגפת הכולירה בגיל 27 בלבד, ובעת שמונחת מיטתו הגיע אליו כתב הרבנות מקהילת שוראן; המהר"ם א"ש עסק בעצמו בטהרתו.',
+        tombstone: 'ונלקח ארון אלקים קדוש מהו\' מנחם יצא מעבודת המלך והי\' במעט ימיו מהיר וזריז ורץ כצבי והשלים מלאכתו ועבודתו והלך לעלמא דקשוט ביום ו\' עש"ק ג\' אלול תקצ"א.',
+        source: 'עלי זכרון גיליון 50 (עמ\' ג–ז); הקדמות \'יד יוסף\', \'אבני מנחם\' ו\'זכרון מנחם\'',
+        image: ''
+      },
+      {
+        id: 'hyp_david_elder', part: 'B', generation: 8, branch: 'hypothesis', isSibling: false,
+        name: 'הגאון רבי דוד ראזענבורג',
+        dates: '~תק"ל (1770) – כ"ט באב / ער"ח אלול תקצ"ו (1836)',
+        place: 'נולד בעיר רוזנברג (מוראביה) ← באלאשדיארמאט',
+        role: 'אבי משפחת ראזענבורג · תלמיד ומשמש ר\' וואלף בוסקוביץ',
+        spouse: '',
+        bio: 'תלמידו ומשמשו של הגאון רבי וואלף בוסקוביץ (בן בעל \'מחצית השקל\' ומחבר \'סדר משנה\'). ליווה את רבו לניקלשבורג והעתיק חידושי תורה של רבי שמעלקא מניקלשבורג על מסכת כתובות, שאותם מסר בזקנותו למהר"ם א"ש והודפסו בראש ספר \'אמרי בינה\'. בברכת רבו ר\' וואלף בוסקוביץ בערב יום כיפור נולד לו בנו הגה"ק ר\' מנחם צבי.',
+        tombstone: 'פ"נ הצדיק מו"ה דוד רוזנבורג ז"ל ונקבר ביום ו\' עש"ק ר"ח אלול תקצ"ו ל\'.',
+        source: 'עלי זכרון גיליון 50 (עמ\' ב–ג, יד); הקדמת \'יד יוסף\'',
+        image: ''
+      }
+    ];
+
+    const ARCHIVE_PHOTOS = [
+      { title: 'תעודת גט על תנאי מס\' 675 — שמואל רוזנבורג', caption: 'ארכיון המדינה — תיקי הרבנות הראשית (חייל מס\' 12726 בצבא הבריטי, 1940–1941)', path: 'images/גט על תנאי שמואל רוזנבורג.jpg' },
+      { title: 'מינדל / מרגלית רוזנבורג (לבית בוכינגר)', caption: '1904–1992 · וואץ, הונגריה ← תל אביב', path: 'images/Margit Rosenberg.jfif' },
+      { title: 'ר\' שמואל זאב (וואלף) בוכינגער', caption: '1872–1938 · אלשא-וואראד ← וואץ, הונגריה', path: 'images/Shmuel Zev Buchinger.jpg' },
+      { title: 'ר\' חזקיה פייבל (נאנדור) בוכינגר', caption: '1898–1967 · אחיה הבכור של מינדל · שטרסבורג וקולמאר', path: 'images/Nandor Buchinger.jpg' },
+      { title: 'מרת רבקה (רוזה) קליין (לבית עהרנשטיין)', caption: '1848–1925 · סקאליץ ← טירנוי · בת תלמיד החת"ם סופר', path: 'images/Klein Rifka.jpg' },
+      { title: 'הרה"צ רבי חיים אהרן רוזנבורג — פרופיל ומצבה', caption: '1826–1909 · באלאשדיארמאט (חלק ב\' — השערת מחקר)', path: 'images/haim_ruzenburg.png' }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE (PERSONAL NOTES & EXTRA PHOTOS)
+    // =========================================================================
+    const LOCAL_KEY = 'rosenburg_buchinger_local_v2';
+    let localData = { notes: {}, photos: {} };
+    let state = {
+      activeTab: 'tree',
+      direction: 'asc',
+      showSiblings: true,
+      selectedId: null
+    };
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) localData = JSON.parse(raw);
+      } catch {}
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(localData)); } catch {}
+    }
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function esc(s) {
+      if (!s) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function getImageSrc(p) {
+      if (localData.photos && localData.photos[p.id]) return localData.photos[p.id];
+      return p.image ? encodeURI(p.image) : '';
+    }
+
+    function branchMeta(branch) {
+      switch (branch) {
+        case 'rosenburg': return { label: 'רוזנבורג', pill: 'bg-navySoft text-navy border-navy/25', stripe: 'border-r-4 border-r-navy' };
+        case 'buchinger': return { label: 'בוכינגר / ווייסמאן / זיידל', pill: 'bg-burgundySoft text-burgundy border-burgundy/25', stripe: 'border-r-4 border-r-burgundy' };
+        case 'klein': return { label: 'קליין / עהרנשטיין', pill: 'bg-goldLight text-gold border-gold/35', stripe: 'border-r-4 border-r-gold' };
+        case 'hypothesis': return { label: 'באלאשדיארמאט (השערה)', pill: 'bg-amber-100 text-amber-900 border-amber-400', stripe: 'border-r-4 border-r-amber-500 border-dashed' };
+        default: return { label: 'ציר יעל ופנינה', pill: 'bg-parchmentDeep text-navy border-borderWarm', stripe: 'border-r-4 border-r-gold' };
+      }
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      el.className = 'bg-navy text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-y-2';
+      el.textContent = msg;
+      root.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function handleImgError(imgEl, expectedPath) {
+      const fallback = document.createElement('div');
+      fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-parchmentDeep text-slate-500 p-2 text-center';
+      fallback.innerHTML = `<span class="text-xl">📷</span><span class="text-[10px] font-mono mt-1 break-all leading-tight">${esc(expectedPath)}</span>`;
+      imgEl.replaceWith(fallback);
+    }
+
+    // =========================================================================
+    // 4. TABS & CONTROLS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['tree', 'archive', 'table'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer bg-navy text-white shadow-sm';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-600 hover:bg-parchmentDeep hover:text-navy';
+        }
+      });
+      if (tab === 'tree') renderTree();
+      if (tab === 'archive') renderArchive();
+      if (tab === 'table') renderTable();
+    }
+
+    function toggleDirection() {
+      state.direction = state.direction === 'asc' ? 'desc' : 'asc';
+      document.getElementById('dir-label').textContent =
+        state.direction === 'asc' ? 'סדר דורות: 1 → 9 (מההווה לעבר)' : 'סדר דורות: 9 → 1 (מהעבר להווה)';
+      renderTree();
+    }
+
+    function toggleSiblings() {
+      state.showSiblings = !state.showSiblings;
+      syncSiblingsBtn();
+      renderTree();
+    }
+
+    function syncSiblingsBtn() {
+      const btn = document.getElementById('btn-siblings');
+      btn.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer ${
+        state.showSiblings ? 'bg-navySoft text-navy border-navy/25' : 'bg-white text-slate-500 border-borderWarm'
+      }`;
+      document.getElementById('sib-label').textContent = state.showSiblings ? 'מציג אחים ואחיות' : 'הצג אחים ואחיות';
+    }
+
+    // =========================================================================
+    // 5. TAB 1: RENDER TREE (PART A + PART B)
+    // =========================================================================
+    function renderCard(p) {
+      const br = branchMeta(p.branch);
+      const imgSrc = getImageSrc(p);
+      const hasNote = !!(localData.notes && localData.notes[p.id]);
+
+      return `
+        <article onclick="openDrawer('${p.id}')" class="bg-white border border-borderWarm ${br.stripe} ${p.isSibling ? 'bg-parchment/75' : ''} rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-gold transition cursor-pointer flex flex-col justify-between group">
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-xl border border-borderWarm bg-parchmentDeep shrink-0 overflow-hidden flex items-center justify-center">
+              ${imgSrc
+                ? `<img src="${imgSrc}" alt="${esc(p.name)}" onerror="handleImgError(this, '${esc(p.image)}')" class="w-full h-full object-cover" />`
+                : `<span class="text-lg font-heading font-bold text-navy/40">${esc(p.name.charAt(0))}</span>`
+              }
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${br.pill}">${br.label}</span>
+                ${p.isSibling ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-parchmentDeep text-slate-600">אח/אחות</span>' : ''}
+              </div>
+              <h3 class="text-base font-bold text-navy group-hover:text-burgundy transition leading-snug">${esc(p.name)}</h3>
+              <div class="text-[11px] text-slate-500 mt-0.5">${esc(p.role)}</div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 space-y-1 text-xs text-slate-600">
+            ${p.dates ? `<div>📅 ${esc(p.dates)}</div>` : ''}
+            ${p.place ? `<div class="line-clamp-1">📍 ${esc(p.place)}</div>` : ''}
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-borderWarm/70 flex items-center justify-between text-xs">
+            <span class="text-gold font-semibold group-hover:underline">פרטים ומקור ←</span>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+              ${p.featuredDoc ? '<span title="כולל תעודה מקורית">📜 תעודה</span>' : ''}
+              ${p.tombstone ? '<span title="כולל נוסח מצבה">🪦</span>' : ''}
+              ${hasNote ? '<span title="יש הערה אישית">📝</span>' : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTree() {
+      const q = (document.getElementById('tree-search')?.value || '').trim().toLowerCase();
+      const matchQuery = p => !q || [p.name, p.role, p.dates, p.place, p.spouse, p.bio, p.source, p.tombstone].join(' ').toLowerCase().includes(q);
+
+      // --- PART A ---
+      const partA = PEOPLE.filter(p => p.part === 'A' && (state.showSiblings || !p.isSibling) && matchQuery(p));
+      const containerA = document.getElementById('tree-part-a');
+
+      if (!partA.length) {
+        containerA.innerHTML = `<div class="bg-white border border-borderWarm rounded-2xl p-8 text-center text-slate-500">לא נמצאו דמויות בחלק א' התואמות לחיפוש.</div>`;
+      } else {
+        const byGen = {};
+        partA.forEach(p => { (byGen[p.generation] ||= []).push(p); });
+        const gens = Object.keys(byGen).map(Number).sort((a, b) => state.direction === 'asc' ? a - b : b - a);
+
+        const genSub = {
+          1: 'שורש העץ',
+          2: 'דור האם (אחת מ-5 אחיות)',
+          3: 'ישכר דב רוזנבורג ז"ל (נשוי לגאולה לבית שפיצר) + אחיותיו',
+          4: 'הורי ישכר דב — שמואל ומינדל/מרגלית + 6 אחי מינדל',
+          5: 'דוד רוזנבורג · ר\' שמואל זאב וריזל בוכינגער',
+          6: 'ר\' אשר ובילא בוכינגער · הג"ר אברהם מאיר ורבקה קליין',
+          7: '4 זוגות אבות מאומתים (כולל תלמיד החת"ם סופר)',
+          8: 'ר\' דניאל בוכינגער · ר\' יצחק חיים זיידל · ר\' יחזקאל עהרנשטיין',
+          9: 'ר\' יעקב ובילה זיידל (המאה ה-18)'
+        };
+
+        let html = '';
+        gens.forEach((g, idx) => {
+          const list = byGen[g];
+          const cols = list.length === 1
+            ? 'grid-cols-1 max-w-md mx-auto'
+            : list.length === 2
+              ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto'
+              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto';
+          html += `
+            <div>
+              <div class="flex justify-center mb-3">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-navy text-white text-xs font-bold shadow-sm">
+                  <span>דור ${g}</span>
+                  ${genSub[g] ? `<span class="text-goldLight font-normal">· ${genSub[g]}</span>` : ''}
+                </div>
+              </div>
+              <div class="grid ${cols} gap-4">${list.map(renderCard).join('')}</div>
+              ${idx < gens.length - 1 ? `<div class="flex justify-center py-2"><div class="tree-spine-v h-7 rounded-full"></div></div>` : ''}
+            </div>
+          `;
+        });
+        containerA.innerHTML = html;
+      }
+
+      // --- PART B (SEPARATE SECTION) ---
+      const partB = PEOPLE.filter(p => p.part === 'B' && matchQuery(p));
+      const containerB = document.getElementById('tree-part-b');
+      containerB.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-amber-900">
+            <span class="text-xl">🔎</span>
+            <h2 class="text-xl sm:text-2xl font-black">חלק ב': שושלת רוזנבורג מבאלאשדיארמאט — השערת המשך בסבירות גבוהה</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+            שמואל רוזנבורג (דור 4) נולד ביוני 1904 ב<strong>באלאשדיארמאט</strong> לאב בשם <strong>דוד</strong>. בעיירה זו בדיוק חיה שושלת רבנית ידועה בשם הנדיר "רוזנבורג", שבה היה לר' חיים אהרן בן בשם <strong>ר' דוד ראזענבורג הי"ד</strong> (ובנוסף, שתיים מבנותיו של ר' חיים אהרן — דבורה קריינער ולאה ראטענבערג — התגוררו ב<strong>וואץ</strong>, בדיוק עיר משפחת בוכינגר!). מכיוון ש"עלי זכרון" גיליון 50 לא פירט את שמות בניו של ר' דוד הי"ד, הענף מוצג כאן בנפרד עד לאימות סופי.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${partB.length ? partB.map(renderCard).join('') : '<div class="text-sm text-slate-500">אין תוצאות בחלק ב\'.</div>'}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. TAB 2: ARCHIVE (PHOTOS + TOMBSTONES)
+    // =========================================================================
+    function renderArchive() {
+      document.getElementById('archive-photos-grid').innerHTML = ARCHIVE_PHOTOS.map(item => `
+        <div onclick="openPhotoLightbox('${esc(item.title)}', '${esc(item.caption)}', '${esc(item.path)}')" class="bg-white border border-borderWarm rounded-2xl p-3.5 shadow-sm hover:shadow-md hover:border-gold transition cursor-pointer flex flex-col justify-between group">
+          <div class="aspect-[4/3] rounded-xl bg-parchmentDeep border border-borderWarm overflow-hidden flex items-center justify-center mb-3">
+            <img src="${encodeURI(item.path)}" alt="${esc(item.title)}" onerror="handleImgError(this, '${esc(item.path)}')" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-navy group-hover:text-burgundy transition">${esc(item.title)}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${esc(item.caption)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const withTombstones = PEOPLE.filter(p => p.tombstone);
+      document.getElementById('archive-tombstones-grid').innerHTML = withTombstones.map(p => `
+        <div onclick="openTombstoneLightbox('${p.id}')" class="tombstone-quote rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-burgundy">${p.part === 'B' ? 'חלק ב\' (באלאשדיארמאט)' : `דור ${p.generation}`}</span>
+            <span class="text-[11px] text-slate-400">לחץ להגדלה</span>
+          </div>
+          <h3 class="font-heading text-base font-bold text-navy">${esc(p.name)}</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed line-clamp-3">"${esc(p.tombstone)}"</p>
+          <div class="text-[11px] text-slate-500 pt-1 border-t border-borderWarm/70">מקור: ${esc(p.source)}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. TAB 3: TABLE
+    // =========================================================================
+    function renderTable() {
+      const sorted = [...PEOPLE].sort((a, b) => (a.part === b.part ? a.generation - b.generation : a.part.localeCompare(b.part)));
+      document.getElementById('table-count').textContent = `${sorted.length} רשומות`;
+
+      document.getElementById('table-body').innerHTML = sorted.map(p => `
+        <tr onclick="openDrawer('${p.id}')" class="hover:bg-parchment cursor-pointer transition align-top ${p.part === 'B' ? 'bg-amberSoft/40' : ''}">
+          <td class="px-4 py-3 font-bold text-navy whitespace-nowrap">${p.part === 'B' ? `חלק ב' (דור ${p.generation})` : `דור ${p.generation}`}</td>
+          <td class="px-4 py-3 font-bold text-navy">${esc(p.name)}</td>
+          <td class="px-4 py-3 text-xs text-slate-600">
+            <div>${esc(p.dates || '—')}</div>
+            ${p.place ? `<div class="text-slate-400 mt-0.5">${esc(p.place)}</div>` : ''}
+          </td>
+          <td class="px-4 py-3 text-xs text-slate-700 max-w-md">
+            <div class="font-semibold text-navy">${esc(p.role)}</div>
+            <div class="mt-0.5 line-clamp-2 text-slate-600">${esc(p.bio)}</div>
+          </td>
+          <td class="px-4 py-3 text-xs text-slate-500 max-w-xs">${esc(p.source)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. SIDE DRAWER & LIGHTBOX
+    // =========================================================================
+    function openDrawer(id) {
+      state.selectedId = id;
+      renderDrawer();
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      const d = document.getElementById('person-drawer');
+      d.classList.remove('closed');
+      d.classList.add('open');
+    }
+
+    function closeDrawer() {
+      const d = document.getElementById('person-drawer');
+      d.classList.remove('open');
+      d.classList.add('closed');
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+      state.selectedId = null;
+    }
+
+    function renderDrawer() {
+      const p = PEOPLE.find(x => x.id === state.selectedId);
+      if (!p) return;
+      const br = branchMeta(p.branch);
+      const imgSrc = getImageSrc(p);
+      const userNote = (localData.notes && localData.notes[p.id]) || '';
+
+      document.getElementById('drawer-gen-pill').textContent = p.part === 'B' ? `חלק ב' · דור ${p.generation}` : `דור ${p.generation}`;
+      const bp = document.getElementById('drawer-branch-pill');
+      bp.textContent = br.label;
+      bp.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${br.pill}`;
+
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="space-y-5">
+          ${imgSrc ? `
+            <div class="bg-parchment border border-borderWarm rounded-2xl p-3 text-center">
+              <img src="${imgSrc}" alt="${esc(p.name)}" onclick="openPhotoLightbox('${esc(p.name)}', '${esc(p.dates)}', '${esc(p.image || imgSrc)}')" onerror="handleImgError(this, '${esc(p.image)}')" class="max-h-60 mx-auto rounded-xl shadow-sm cursor-zoom-in object-contain bg-white" />
+              <div class="text-[11px] text-slate-400 mt-1.5">לחץ על התמונה להגדלה</div>
+            </div>
+          ` : ''}
+
+          <div>
+            <h2 class="text-2xl font-black text-navy leading-snug">${esc(p.name)}</h2>
+            <div class="text-sm font-semibold text-burgundy mt-0.5">${esc(p.role)}</div>
+          </div>
+
+          <div class="bg-parchment border border-borderWarm rounded-2xl p-4 space-y-2 text-sm">
+            ${p.dates ? `<div><strong class="text-navy">📅 תאריכים:</strong> ${esc(p.dates)}</div>` : ''}
+            ${p.place ? `<div><strong class="text-navy">📍 מקומות:</strong> ${esc(p.place)}</div>` : ''}
+            ${p.spouse ? `<div><strong class="text-navy">💍 בן/בת זוג:</strong> ${esc(p.spouse)}</div>` : ''}
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-navy mb-1.5">📝 ביוגרפיה והערות</h4>
+            <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white border border-borderWarm rounded-xl p-3.5">${esc(p.bio)}</div>
+          </div>
+
+          ${p.featuredDoc ? `
+            <div class="bg-goldLight/60 border border-gold/40 rounded-2xl p-4 space-y-3">
+              <div class="text-sm font-bold text-navy">📜 ${esc(p.featuredDoc.title)}</div>
+              <div onclick="openPhotoLightbox('${esc(p.featuredDoc.title)}', '${esc(p.featuredDoc.caption)}', '${esc(p.featuredDoc.image)}')" class="cursor-zoom-in rounded-xl overflow-hidden border border-borderWarm bg-white">
+                <img src="${encodeURI(p.featuredDoc.image)}" alt="${esc(p.featuredDoc.title)}" onerror="handleImgError(this, '${esc(p.featuredDoc.image)}')" class="w-full max-h-56 object-contain" />
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${esc(p.featuredDoc.caption)}</p>
+            </div>
+          ` : ''}
+
+          ${p.tombstone ? `
+            <div class="tombstone-quote rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold text-navy">🪦 נוסח מצבה / רישום קבורה</div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">"${esc(p.tombstone)}"</p>
+            </div>
+          ` : ''}
+
+          <div class="bg-navySoft/60 border border-navy/15 rounded-xl p-3.5 text-xs text-navy">
+            <strong>📚 מקור:</strong> ${esc(p.source)}
+          </div>
+
+          <!-- Local Personal Note & Optional Photo Override -->
+          <div class="pt-3 border-t border-borderWarm space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1">✏️ הערה אישית (נשמרת בדפדפן שלך):</label>
+              <textarea id="local-note-input" rows="2" placeholder="הוסף זיכרון, תאריך או הערה משפחתית..." class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-parchment focus:bg-white text-xs">${esc(userNote)}</textarea>
+              <button onclick="savePersonNote('${p.id}')" class="mt-1.5 px-3.5 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer">
+                שמור הערה
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-borderWarm/60">
+              <span class="text-slate-500">להוסיף תמונה אישית מהמחשב לכרטיס זה?</span>
+              <label class="px-3 py-1 rounded-lg bg-goldLight text-gold font-semibold cursor-pointer hover:bg-amber-100">
+                העלה תמונה
+                <input type="file" accept="image/*" class="hidden" onchange="uploadLocalPhoto('${p.id}', this.files[0])" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function savePersonNote(id) {
+      const val = document.getElementById('local-note-input').value.trim();
+      localData.notes[id] = val;
+      saveLocal();
+      renderTree();
+      showToast('ההערה האישית נשמרה בדפדפן');
+    }
+
+    function uploadLocalPhoto(id, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        localData.photos[id] = e.target.result;
+        saveLocal();
+        renderDrawer();
+        renderTree();
+        showToast('התמונה נוספה לכרטיס ונשמרה מקומית');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoLightbox(title, caption, rawPath) {
+      const src = rawPath.startsWith('data:') ? rawPath : encodeURI(rawPath);
+      document.getElementById('lightbox-content').innerHTML = `
+        <div class="space-y-3 text-center">
+          <h3 class="text-lg font-black text-navy pl-8">${esc(title)}</h3>
+          <img src="${src}" alt="${esc(title)}" onerror="handleImgError(this, '${esc(rawPath)}')" class="max-h-[72vh] mx-auto rounded-xl border border-borderWarm shadow-md object-contain bg-white" />
+          ${caption ? `<p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">${esc(caption)}</p>` : ''}
+        </div>
+      `;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function openTombstoneLightbox(id) {
+      const p = PEOPLE.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('lightbox-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="pl-8">
+            <span class="text-xs font-bold text-burgundy">${p.part === 'B' ? 'חלק ב\' (באלאשדיארמאט)' : `דור ${p.generation}`}</span>
+            <h3 class="text-xl font-black text-navy mt-0.5">${esc(p.name)}</h3>
+          </div>
+          <div class="tombstone-quote rounded-xl p-5 text-sm sm:text-base text-slate-800 leading-relaxed">
+            "${esc(p.tombstone)}"
+          </div>
+          <div class="text-xs text-slate-500"><strong>מקור:</strong> ${esc(p.source)}</div>
+        </div>
+      `;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function resetLocalNotes() {
+      localStorage.removeItem(LOCAL_KEY);
+      localData = { notes: {}, photos: {} };
+      if (state.selectedId) renderDrawer();
+      renderTree();
+      showToast('ההערות המקומיות אופסו');
+    }
+
+    // =========================================================================
+    // 9. EXPORTS (MARKDOWN & PRINT)
+    // =========================================================================
+    function exportMarkdown() {
+      let md = `# עץ משפחת רוזנבורג – בוכינגר – קליין – עהרנשטיין\n\n`;
+      md += `> לעילוי נשמת ישכר דב בן שמואל ומרגלית רוזנבורג ז"ל · י"ט בטבת\n\n---\n\n`;
+      md += `## חלק א': שושלת מאומתת (דורות 1–9)\n\n`;
+
+      PEOPLE.filter(p => p.part === 'A').forEach(p => {
+        md += `### דור ${p.generation}: ${p.name}\n`;
+        if (p.dates) md += `- **תאריכים:** ${p.dates}\n`;
+        if (p.place) md += `- **מקומות:** ${p.place}\n`;
+        if (p.role) md += `- **תפקיד:** ${p.role}\n`;
+        if (p.spouse) md += `- **בן/בת זוג:** ${p.spouse}\n`;
+        md += `- **ביוגרפיה:** ${p.bio}\n`;
+        if (p.tombstone) md += `- **נוסח מצבה:** "${p.tombstone}"\n`;
+        if (localData.notes[p.id]) md += `- **הערה אישית:** ${localData.notes[p.id]}\n`;
+        md += `- **מקור:** ${p.source}\n\n`;
+      });
+
+      md += `---\n\n## חלק ב': שושלת רוזנבורג מבאלאשדיארמאט (השערת המשך בסבירות גבוהה)\n\n`;
+      PEOPLE.filter(p => p.part === 'B').forEach(p => {
+        md += `### ${p.name}\n`;
+        if (p.dates) md += `- **תאריכים:** ${p.dates}\n`;
+        if (p.role) md += `- **תפקיד:** ${p.role}\n`;
+        md += `- **ביוגרפיה:** ${p.bio}\n`;
+        if (p.tombstone) md += `- **נוסח מצבה:** "${p.tombstone}"\n`;
+        md += `- **מקור:** ${p.source}\n\n`;
+      });
+
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rosenburg-buchinger-family-tree.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('מסמך Markdown הורד בהצלחה!');
+    }
+
+    function printBooklet() {
+      let html = `
+        <div class="border-b-2 border-navy pb-3 mb-5">
+          <h1 class="text-2xl font-black">עץ משפחת רוזנבורג – בוכינגר – קליין – עהרנשטיין</h1>
+          <p class="text-xs text-slate-600 mt-1">לעילוי נשמת ישכר דב בן שמואל ומרגלית רוזנבורג ז"ל · י"ט בטבת</p>
+        </div>
+      `;
+      PEOPLE.forEach(p => {
+        html += `
+          <div class="print-avoid border border-slate-300 rounded-lg p-3 mb-2.5">
+            <div class="text-xs text-slate-500"><strong>${p.part === 'B' ? `חלק ב' (באלאשדיארמאט)` : `דור ${p.generation}`}</strong> · ${esc(p.role)}</div>
+            <h2 class="text-base font-bold">${esc(p.name)}</h2>
+            ${p.dates ? `<div class="text-xs"><strong>תאריכים:</strong> ${esc(p.dates)}</div>` : ''}
+            ${p.place ? `<div class="text-xs"><strong>מקומות:</strong> ${esc(p.place)}</div>` : ''}
+            <div class="text-xs mt-1">${esc(p.bio)}</div>
+            ${p.tombstone ? `<div class="text-xs mt-1 italic"><strong>מצבה:</strong> "${esc(p.tombstone)}"</div>` : ''}
+            <div class="text-[11px] text-slate-500 mt-1"><strong>מקור:</strong> ${esc(p.source)}</div>
+          </div>
+        `;
+      });
+      document.getElementById('print-booklet').innerHTML = html;
+      window.print();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeLightbox(); closeDrawer(); }
+    });
+
+    // =========================================================================
+    // 10. INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocal();
+      syncSiblingsBtn();
+      switchTab('tree');
+    });
+  </script>
+</body>
+</html>
